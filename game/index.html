@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner — Turnbound Tactics</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBER BANNER</h1>
+        <p>Turnbound Tactics &middot; a three-chapter campaign</p>
+      </div>
+    </div>
+    <div id="chapter-banner">
+      <span id="chapter-name">Chapter I</span>
+      <span id="round-label">Round 1</span>
+      <span id="phase-label" class="phase-player">YOUR MOVE</span>
+    </div>
+    <div id="top-actions">
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound: On</button>
+      <button id="btn-help" type="button" title="How to play (H)">How to Play</button>
+      <button id="btn-restart" type="button" title="Restart campaign">Restart</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-column">
+      <div id="turn-order-wrap">
+        <span id="turn-order-label">TURN<br>ORDER</span>
+        <ol id="turn-order" aria-label="Turn order"></ol>
+        <div id="objective-box">
+          <strong>Objective</strong>
+          <span id="objective-text">Rout the raiding party.</span>
+        </div>
+      </div>
+      <div id="board-frame">
+        <canvas id="board" width="896" height="640" tabindex="0"
+          aria-label="Tactics board. Arrow keys move the cursor, Enter selects, E waits."></canvas>
+        <div id="phase-toast" class="hidden"></div>
+        <div id="overlay" class="hidden"></div>
+      </div>
+      <footer id="hint-bar">
+        <span><b>Click</b> a blue tile to move &middot; <b>click a red foe</b> to attack</span>
+        <span><b>Arrows/WASD</b> cursor &middot; <b>Enter</b> confirm &middot; <b>Q</b> ability &middot; <b>E</b> wait &middot; <b>Esc</b> cancel</span>
+      </footer>
+    </section>
+
+    <aside id="sidebar">
+      <section id="active-card" class="card"></section>
+      <section id="forecast-card" class="card"></section>
+      <section id="action-card" class="card">
+        <h2>Orders</h2>
+        <div id="action-buttons">
+          <button id="btn-ability" type="button"></button>
+          <button id="btn-undo" type="button">Undo Move</button>
+          <button id="btn-wait" type="button">Wait (E)</button>
+        </div>
+        <p id="action-note"></p>
+      </section>
+      <section id="terrain-card" class="card"></section>
+      <section id="log-card" class="card">
+        <h2>Battle Log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
